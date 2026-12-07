@@ -21,7 +21,7 @@ pythonpath = ""               # extra PYTHONPATH for the local executor, e.g. "s
 [[repo]]
 name = "networkx"
 url = "https://github.com/networkx/networkx"
-sha = ""
+sha = "9d866a5f447d9fe1c989b31f90c520dc2813ee26"
 install = "pip install -e '.[default,test]'"
 status = "pilot"
 notes = "Pure Python, fast tests. AGENTS.md (1.8 KB) is mostly contribution policy, a useful low-information case."

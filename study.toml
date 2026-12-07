@@ -5,15 +5,15 @@
 name = "claude-code"
 # Pin the Claude Code version after the pilot ("stable" is fine for the first run;
 # each trial records the exact version it used).
-version = "stable"
+version = "2.1.308"
 # Start with the alias, then pin the full model ID that the pilot transcripts report.
-model = "sonnet"
+model = "claude-sonnet-5-5"
 max_turns = 60
 timeout_minutes = 30
 
 [design]
 arms = ["with", "without"]   # with = repo as-is; without = all context files removed
-attempts = 3                 # pilot: 3 per arm; core study: 5 (see ANALYSIS_PLAN.md)
+attempts = 5                 # pilot: 3 per arm; core study: 5 (see ANALYSIS_PLAN.md)
 seed = 20261014              # fixes the trial order, so reruns are comparable
 
 [sandbox]
