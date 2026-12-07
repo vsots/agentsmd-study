@@ -2,8 +2,8 @@
 
 **Status: DRAFT.** Finalize after the pilot and before the core runs. Record the commit that freezes this file below; log every later change under "Deviations".
 
-- Frozen at commit: `________`
-- Date: `________`
+- Frozen at commit: `2cb3421a1cf9a3fdacf13058f90c1662c1d88806`
+- Date: `Mon Dec 7 12:45:35 2026 -0800`
 
 ## Questions
 
