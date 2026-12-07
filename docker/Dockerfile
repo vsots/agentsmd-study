@@ -28,7 +28,7 @@ RUN chown -R agent:agent /work
 
 # Claude Code, pinned (see study.toml). Native installer, no Node needed.
 USER agent
-ARG CLAUDE_CODE_VERSION=stable
+ARG CLAUDE_CODE_VERSION=2.1.308
 RUN curl -fsSL https://claude.ai/install.sh | bash -s "${CLAUDE_CODE_VERSION}"
 ENV PATH="/home/agent/.local/bin:${PATH}"
 RUN claude --version > /home/agent/claude-version.txt

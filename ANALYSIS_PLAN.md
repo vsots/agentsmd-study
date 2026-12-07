@@ -14,11 +14,11 @@
 
 ## Design
 
-- **Repos:** the 10 marked core in `repos.toml`, each pinned to a commit.
-- **Tasks:** squash-merged PRs since 2025-10-01 that touch both source and tests, with at most 4 source files and 400 changed lines. A task is kept only if at least one hidden test fails before the human fix and passes after it, in two runs.
-- **Sample:** up to `____` validated tasks per repo, drawn with the study seed.
+- **Repos:** networkx plus the 9 marked core in repos.toml, each pinned to a commit. A repo is replaced if its image cannot be built or fewer than 8 of its tasks pass validation. Replacements come from the alternates in repos.toml, in listed order (fastmcp, langchain-core, sympy). Each replacement is logged under Deviations with the reason.
+- **Tasks:** squash-merged PRs since 2025-10-01 that touch both source and tests, with at most 4 source files and 400 changed lines. Each task's hidden tests run once on the base commit and twice after the human fix. A test is fail-to-pass if it did not pass before the fix (failed, errored, skipped or absent) and passed in both runs after; it is pass-to-pass if it passed before and in both runs after. Tests whose two after-fix results differ are excluded as flaky. A task is kept only if it has at least one fail-to-pass test.
+- **Sample:** up to `15` validated tasks per repo, drawn with the study seed.
 - **Arms:** `with` (repo as-is, `CLAUDE.md` importing `AGENTS.md` if needed) and `without` (all context files removed). Everything else is identical.
-- **Agent:** Claude Code `____` (pinned), model `____` (pinned), max 60 turns, 30-minute timeout, permission prompts off inside the sandbox.
+- **Agent:** Claude Code `2.1.308` (pinned), model `claude-sonnet-5-5` (pinned), max 60 turns, 30-minute timeout, permission prompts off inside the sandbox.
 - **Attempts:** 5 per task per arm, in a seeded random order.
 
 ## Outcomes
